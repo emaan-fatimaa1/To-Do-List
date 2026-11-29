@@ -88,8 +88,9 @@ To-Do-List/
 │   └── style.css
 ├── templates/
 │   └── index.html
-├── screenshots/
-│   └── todo-app.png
+screenshots/
+├── todo-app.png
+└── aws-architecture.png
 ├── .gitignore
 └── README.md
 ```
