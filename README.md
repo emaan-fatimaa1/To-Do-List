@@ -58,6 +58,12 @@ This project demonstrates practical experience in cloud deployment, Linux server
 
 ![To-Do List Application](screenshots/todo-app.png)
 
+## AWS Architecture
+
+The following diagram illustrates the architecture and deployment flow of the application on AWS.
+
+![AWS Architecture](screenshots/aws-architecture.png)
+
 ## Project Structure
 
 ```text
