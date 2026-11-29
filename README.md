@@ -114,7 +114,7 @@ Through this project, I gained hands-on experience in:
 - Implementing HTTPS and SSL certificates using Certbot.
 - Understanding the end-to-end cloud application deployment workflow.
 
-## Deployment Challenges & Technical Solutions
+## Deployment & Technical Implementation
 
 During the deployment of the application on AWS, I worked through several technical configuration tasks to ensure successful application hosting and accessibility.
 
