@@ -41,25 +41,26 @@ This project demonstrates practical experience in cloud deployment, Linux server
 
 ## Deployment & Configuration
 
-- Deployed the Flask application on an AWS EC2 instance.
-- Configured Gunicorn as the application server.
-- Configured Nginx as a reverse proxy.
-- Used systemd to manage the application service.
+- Deployed the Flask application on an AWS EC2 Ubuntu instance.
+- Configured a Python virtual environment and installed application dependencies.
+- Used Gunicorn as the WSGI application server to run the Flask application.
+- Configured Nginx as a reverse proxy to handle incoming HTTP and HTTPS requests.
+- Created a systemd service to manage the application process.
 - Configured domain access using DuckDNS.
-- Enabled HTTPS using Certbot and SSL certificates.
+- Enabled HTTPS using Certbot and Let's Encrypt SSL certificates.
 
 ## Deployment Workflow
 
-The application was deployed on an Ubuntu-based Amazon EC2 instance using the following process:
+The application was deployed on an Ubuntu-based Amazon EC2 instance through the following steps:
 
 1. **EC2 Setup:** Launched and configured an Ubuntu EC2 instance on AWS.
-2. **Access Management:** Configured IAM permissions and used AWS Systems Manager (SSM) for instance management.
-3. **Application Setup:** Deployed the Flask application and configured its Python environment.
-4. **Application Server:** Configured Gunicorn to run the Flask application.
-5. **Web Server:** Configured Nginx as a reverse proxy to handle incoming requests.
-6. **Service Management:** Used systemd to manage the application service.
+2. **Access Management:** Configured IAM permissions and used AWS Systems Manager (SSM) to manage the EC2 instance.
+3. **Application Deployment:** Transferred the Flask application to the EC2 instance and configured the Python environment and dependencies.
+4. **Application Server:** Configured Gunicorn to serve the Flask application.
+5. **Web Server Configuration:** Set up Nginx as a reverse proxy to handle incoming web requests.
+6. **Service Management:** Created and configured a systemd service to manage the application.
 7. **Domain Configuration:** Configured a custom domain using DuckDNS.
-8. **HTTPS Configuration:** Enabled secure HTTPS access using Certbot and SSL certificates.
+8. **HTTPS Setup:** Secured the application with HTTPS using Certbot and Let's Encrypt SSL certificates.
 
 ## Live Application
 
@@ -81,27 +82,44 @@ The following diagram illustrates the architecture and deployment flow of the ap
 
 ```text
 To-Do-List/
+│
 ├── app.py
+│
 ├── static/
 │   ├── script.js
 │   └── style.css
+│
 ├── templates/
 │   └── index.html
-screenshots/
-├── todo-app.png
-└── aws-architecture.png
+│
+├── screenshots/
+│   ├── todo-app.png
+│   └── aws-architecture.png
+│
 ├── .gitignore
 └── README.md
 ```
 
 ## Key Learnings
 
-Through this project, I gained practical experience in:
+Through this project, I gained hands-on experience in:
 
-- Deploying a Flask application on AWS EC2.
-- Linux server administration.
-- Configuring Nginx and Gunicorn.
-- Managing cloud infrastructure using AWS.
-- Using IAM and Systems Manager.
-- Configuring domain access and HTTPS.
-- Managing application services using systemd.
+- Deploying and hosting a Flask application on AWS EC2.
+- Managing Ubuntu Linux servers and executing administrative commands.
+- Configuring Gunicorn and Nginx for production application hosting.
+- Understanding AWS IAM roles, permissions, and access management.
+- Managing EC2 instances using AWS Systems Manager (SSM).
+- Configuring systemd services for application process management.
+- Setting up custom domain access using DuckDNS.
+- Implementing HTTPS and SSL certificates using Certbot.
+- Understanding the end-to-end cloud application deployment workflow.
+
+## Deployment Challenges & Technical Solutions
+
+During the deployment of the application on AWS, I worked through several technical configuration tasks to ensure successful application hosting and accessibility.
+
+- **EC2 Access & IAM Permissions:** Configured secure instance access and the required IAM permissions to manage AWS resources.
+- **Application Server Setup:** Configured Gunicorn to run the Flask application in a production environment.
+- **Nginx Reverse Proxy:** Configured Nginx to forward incoming web requests to the Gunicorn application server.
+- **Service Management:** Used systemd to manage the application as a background service.
+- **Domain & HTTPS Configuration:** Configured DuckDNS for domain access and implemented HTTPS using Certbot and SSL certificates.
