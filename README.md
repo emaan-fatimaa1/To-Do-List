@@ -1,38 +1,52 @@
-# To-Do List Application
+# AWS-Based To-Do List Application
 
 ![Python](https://img.shields.io/badge/Python-3.x-blue)
 ![Flask](https://img.shields.io/badge/Flask-Framework-black)
 ![AWS](https://img.shields.io/badge/AWS-Cloud-orange)
 ![Linux](https://img.shields.io/badge/Linux-Ubuntu-yellow)
 ![Nginx](https://img.shields.io/badge/Nginx-Web_Server-green)
+![SQLite](https://img.shields.io/badge/Database-SQLite-blue)
 
+## Project Overview
 
-A web-based task management application built with Python and Flask, deployed on AWS. The application allows users to organize daily tasks, set priorities, and manage deadlines.
+A web-based task management application developed using Python and Flask and deployed on Amazon Web Services (AWS).
+
+The application allows users to organize daily tasks, assign priorities, and manage deadlines.
+
+This project demonstrates practical experience in cloud deployment, Linux server administration, web server configuration, and application hosting on AWS.
 
 ## Features
 
 - Create and manage tasks.
 - Assign priority levels to tasks.
 - Set due dates for tasks.
-- Store and manage task data using a database.
+- Store and manage task data using SQLite.
 
 ## Technology Stack
 
+- **Frontend:** HTML, CSS, JavaScript
 - **Backend:** Python, Flask
 - **Database:** SQLite
-- **Web Server:** Nginx
 - **Application Server:** Gunicorn
-- **Cloud Platform:** AWS
+- **Web Server:** Nginx
 - **Operating System:** Ubuntu Linux
+- **Cloud Platform:** AWS
 - **Version Control:** Git and GitHub
 
-## AWS Services
+## AWS Services & Infrastructure
 
-- Amazon EC2 – Application hosting
-- Amazon S3 – Cloud storage
-- Amazon RDS – Managed database
-- Amazon CloudWatch – Monitoring
-- AWS Systems Manager – Instance management
+- **Amazon EC2:** Hosted the application on an Ubuntu instance.
+- **AWS IAM:** Managed access permissions.
+- **AWS Systems Manager (SSM):** Managed the EC2 instance.
+
+## Deployment & Configuration
+
+- Deployed the Flask application on an AWS EC2 instance.
+- Configured Gunicorn as the application server.
+- Configured Nginx as a reverse proxy.
+- Used systemd to manage the application service.
+- Configured domain access using DuckDNS.
+- Enabled HTTPS using Certbot and SSL certificates.
 
 ## Live Application
 
@@ -40,7 +54,7 @@ A web-based task management application built with Python and Flask, deployed on
 
 ## Screenshots
 
-## Project Preview
+### Application Preview
 
 ![To-Do List Application](screenshots/todo-app.png)
 
@@ -59,3 +73,16 @@ To-Do-List/
 │   └── todo-app.png
 ├── .gitignore
 └── README.md
+```
+
+## Key Learnings
+
+Through this project, I gained practical experience in:
+
+- Deploying a Flask application on AWS EC2.
+- Linux server administration.
+- Configuring Nginx and Gunicorn.
+- Managing cloud infrastructure using AWS.
+- Using IAM and Systems Manager.
+- Configuring domain access and HTTPS.
+- Managing application services using systemd.
