@@ -82,7 +82,6 @@ The following diagram illustrates the architecture and deployment flow of the ap
 ```text
 To-Do-List/
 ├── app.py
-├── tasks.db
 ├── static/
 │   ├── script.js
 │   └── style.css
