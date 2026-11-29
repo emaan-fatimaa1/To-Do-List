@@ -48,6 +48,19 @@ This project demonstrates practical experience in cloud deployment, Linux server
 - Configured domain access using DuckDNS.
 - Enabled HTTPS using Certbot and SSL certificates.
 
+## Deployment Workflow
+
+The application was deployed on an Ubuntu-based Amazon EC2 instance using the following process:
+
+1. **EC2 Setup:** Launched and configured an Ubuntu EC2 instance on AWS.
+2. **Access Management:** Configured IAM permissions and used AWS Systems Manager (SSM) for instance management.
+3. **Application Setup:** Deployed the Flask application and configured its Python environment.
+4. **Application Server:** Configured Gunicorn to run the Flask application.
+5. **Web Server:** Configured Nginx as a reverse proxy to handle incoming requests.
+6. **Service Management:** Used systemd to manage the application service.
+7. **Domain Configuration:** Configured a custom domain using DuckDNS.
+8. **HTTPS Configuration:** Enabled secure HTTPS access using Certbot and SSL certificates.
+
 ## Live Application
 
 [View Live Application](https://to-doo-list.duckdns.org/)
