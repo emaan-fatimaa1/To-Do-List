@@ -54,3 +54,20 @@ jobs:
 
       - name: Push Docker image
         run: docker push emaanfatimaaa/todo-app:latest
+
+
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ubuntu
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            docker pull emaanfatimaaa/todo-app:latest
+            docker stop todo-app
+            docker rm todo-app
+            docker run -d --name todo-app \
+              -p 80:5000 \
+              -v /home/ubuntu/todo-data/tasks.db:/app/tasks.db \
+              --restart unless-stopped \
+              emaanfatimaaa/todo-app:latest
