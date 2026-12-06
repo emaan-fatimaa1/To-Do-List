@@ -42,3 +42,15 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t todo-app:latest .
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Tag Docker image
+        run: docker tag todo-app:latest emaanfatimaaa/todo-app:latest
+
+      - name: Push Docker image
+        run: docker push emaanfatimaaa/todo-app:latest
