@@ -39,3 +39,6 @@ jobs:
         with:
           name: todo-app-build
           path: todo-app.zip
+
+      - name: Build Docker image
+        run: docker build -t todo-app:latest .
