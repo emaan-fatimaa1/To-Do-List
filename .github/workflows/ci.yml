@@ -1,17 +1,17 @@
-name: To-Do List CI
+name: To-Do List CI/CD
 
 on:
   push:
     branches:
       - main
-
-  pull_request:
-    branches:
-      - main
+      - development
 
 jobs:
-  build:
+
+  # PRODUCTION PIPELINE
+  production:
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
     environment: production
 
     steps:
@@ -34,18 +34,8 @@ jobs:
       - name: Run automated tests
         run: pytest -v
 
-      - name: Create deployment package
-        run: |
-          zip -r todo-app.zip . -x "*.git*" "*__pycache__*" "*.pyc" ".venv/*" "venv/*" ".pytest_cache/*" ".github/*" "tasks.db"
-
-      - name: Upload deployment artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: todo-app-build
-          path: todo-app.zip
-
       - name: Build Docker image
-        run: docker build -t todo-app:latest .
+        run: docker build -t emaanfatimaaa/todo-app:latest .
 
       - name: Login to Docker Hub
         uses: docker/login-action@v3
@@ -53,32 +43,88 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Tag Docker image
-        run: docker tag todo-app:latest emaanfatimaaa/todo-app:latest
-
       - name: Push Docker image
         run: docker push emaanfatimaaa/todo-app:latest
 
-      - name: Deploy to EC2
+      - name: Deploy to Production
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ubuntu
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
+            mkdir -p /home/ubuntu/todo-data
+            touch /home/ubuntu/todo-data/tasks.db
+
             docker pull emaanfatimaaa/todo-app:latest
-            docker stop todo-app
-            docker rm todo-app
+
+            docker stop todo-app || true
+            docker rm todo-app || true
+
             docker run -d --name todo-app \
               -p 80:5000 \
+              -e APP_ENV=production \
               -v /home/ubuntu/todo-data/tasks.db:/app/tasks.db \
               --restart unless-stopped \
               emaanfatimaaa/todo-app:latest
 
-  check-development:
+
+  # DEVELOPMENT PIPELINE
+  development:
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/development'
     environment: development
 
     steps:
-      - name: Check Development Environment
+      - name: Check Environment
         run: echo "Running in ${{ vars.APP_ENV }}"
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run automated tests
+        run: pytest -v
+
+      - name: Build Docker image
+        run: docker build -t emaanfatimaaa/todo-app:development .
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Push Docker image
+        run: docker push emaanfatimaaa/todo-app:development
+
+      - name: Deploy to Development
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ubuntu
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            mkdir -p /home/ubuntu/todo-dev-data
+            touch /home/ubuntu/todo-dev-data/tasks.db
+
+            docker pull emaanfatimaaa/todo-app:development
+
+            docker stop todo-app-dev || true
+            docker rm todo-app-dev || true
+
+            docker run -d --name todo-app-dev \
+              -p 8080:5000 \
+              -e APP_ENV=development \
+              -v /home/ubuntu/todo-dev-data/tasks.db:/app/tasks.db \
+              --restart unless-stopped \
+              emaanfatimaaa/todo-app:development
