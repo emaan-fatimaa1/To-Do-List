@@ -15,6 +15,9 @@ jobs:
     environment: production
 
     steps:
+      - name: Check Environment
+        run: echo "Running in ${{ vars.APP_ENV }}"
+
       - name: Checkout repository
         uses: actions/checkout@v7
 
@@ -56,7 +59,6 @@ jobs:
       - name: Push Docker image
         run: docker push emaanfatimaaa/todo-app:latest
 
-
       - name: Deploy to EC2
         uses: appleboy/ssh-action@v1.2.0
         with:
@@ -72,3 +74,11 @@ jobs:
               -v /home/ubuntu/todo-data/tasks.db:/app/tasks.db \
               --restart unless-stopped \
               emaanfatimaaa/todo-app:latest
+
+  check-development:
+    runs-on: ubuntu-latest
+    environment: development
+
+    steps:
+      - name: Check Development Environment
+        run: echo "Running in ${{ vars.APP_ENV }}"
